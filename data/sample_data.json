@@ -1,0 +1,10 @@
+{
+  "nodos": [
+    { "id": 1, "latitud": 25.6866, "longitud": -100.3161 },
+    { "id": 2, "latitud": 25.6700, "longitud": -100.3100 }
+  ],
+  "calles": [
+    { "origen": 1, "destino": 2, "distancia": 1.9, "sentido": 2, "capacidad": 800 }
+  ],
+  "traffic_log": "VVRRVARBBV"
+}

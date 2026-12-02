@@ -1,0 +1,5 @@
+# Instalar: pip install -r requirements.txt
+# Prohibido usar librerías que resuelvan los algoritmos (networkx, scipy, etc.)
+falcon
+waitress
+pytest
