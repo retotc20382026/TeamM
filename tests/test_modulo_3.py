@@ -1,4 +1,4 @@
-iimport app.modulos.modulo_3 as m3
+import app.modulos.modulo_3 as m3
 from app.modulos.modulo_3 import kruskal
 
 
