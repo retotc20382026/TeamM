@@ -1,5 +1,5 @@
 import pytest
-from app.modulos.ruteo import dijkstra, ruta_dag, orden_topologico, resolver
+from app.modulos.modulo_2 import dijkstra, ruta_dag, orden_topologico, resolver
 
 
 
