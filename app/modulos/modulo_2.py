@@ -1,5 +1,5 @@
 # Módulo 2: Ruteo de emergencias (Dijkstra, Floyd-Warshall, DAG)
-# Responsable: Core 1 
+# Responsable: Core 1 - Natalia
 # Datos: data/nodos.csv (ID, Latitud, Longitud)
 #        data/calles.csv (Origen_ID, Destino_ID, Distancia, Sentido)
 
@@ -8,8 +8,6 @@ import os
 
 INF = float("inf")
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "data")
-
-
 
 #  MIN-HEAP (cola de prioridad)
 
@@ -56,12 +54,9 @@ class MinHeap:
                 i = m
         return menor
 
-
-
 # COLA FIFO
 
 class Cola:
-    
 
     def __init__(self, iniciales=()):
         self.a = list(iniciales)
@@ -78,11 +73,9 @@ class Cola:
         self.cabeza += 1
         return x
 
-
-
 # 1. CARGA DEL GRAFO
 
-def cargar(archivo="calles.csv", forzar_un_sentido=False):
+def cargar(archivo="calles.csv", forzar_un_sentido=False, data_dir=None):
     """
 
         Tiempo : O(V + E), se lee cada nodo una vez y cada arista una vez.
@@ -90,11 +83,11 @@ def cargar(archivo="calles.csv", forzar_un_sentido=False):
   
     """
     grafo = {}
-    with open(os.path.join(DATA_DIR, "nodos.csv"), encoding="utf-8-sig", newline="") as f:
+    with open(os.path.join(data_dir or DATA_DIR, "nodos.csv"), encoding="utf-8-sig", newline="") as f:
         for fila in csv.DictReader(f):
             grafo[fila["ID"].strip()] = []
 
-    with open(os.path.join(DATA_DIR, archivo), encoding="utf-8-sig", newline="") as f:
+    with open(os.path.join(data_dir or DATA_DIR, archivo), encoding="utf-8-sig", newline="") as f:
         for fila in csv.DictReader(f):
             u = fila["Origen_ID"].strip()
             v = fila["Destino_ID"].strip()
@@ -105,17 +98,15 @@ def cargar(archivo="calles.csv", forzar_un_sentido=False):
                 grafo[v].append((u, costo))          # doble sentido: agrega la vuelta
     return grafo
 
-
-def cargar_dag(archivo="calles.csv"):
+def cargar_dag(archivo="calles.csv", data_dir=None):
     
-
     grafo = {}
-    with open(os.path.join(DATA_DIR, "nodos.csv"), encoding="utf-8-sig", newline="") as f:
+    with open(os.path.join(data_dir or DATA_DIR, "nodos.csv"), encoding="utf-8-sig", newline="") as f:
         for fila in csv.DictReader(f):
             grafo[fila["ID"].strip()] = []
 
     mejor = {}                                   # (menor, mayor) -> distancia mínima
-    with open(os.path.join(DATA_DIR, archivo), encoding="utf-8-sig", newline="") as f:
+    with open(os.path.join(data_dir or DATA_DIR, archivo), encoding="utf-8-sig", newline="") as f:
         for fila in csv.DictReader(f):
             u = fila["Origen_ID"].strip()
             v = fila["Destino_ID"].strip()
@@ -133,8 +124,6 @@ def validar(grafo, *nodos):
     for n in nodos:
         if n not in grafo:
             raise ValueError(f"nodo inexistente: {n}")
-
-
 
 # 2. DIJKSTRA CON MIN-HEAP
 
@@ -168,7 +157,6 @@ def dijkstra(grafo, origen, destino):
         return {"ruta": [], "costo": None}      # destino inalcanzable
     return {"ruta": reconstruir(previo, origen, destino), "costo": dist[destino]}
 
-
 def reconstruir(previo, origen, destino):
     """
     Tiempo O(V) en el peor caso, Espacio O(V).
@@ -178,8 +166,6 @@ def reconstruir(previo, origen, destino):
         ruta.append(previo[ruta[-1]])
     ruta.reverse()
     return ruta
-
-
 
 # 3. RUTEO EN DAG
 def orden_topologico(grafo):
@@ -240,20 +226,23 @@ def ruta_dag(grafo, origen, modo="min", destino=None):
     return {"orden_topologico": orden, "ruta": reconstruir(previo, origen, destino),
             "costo": costos[destino]}
 
-
-
 # 4. PUNTO DE ENTRADA PARA LA API
 
-def resolver(datos):
-    
+def cargar_datos(data_dir):
+    return {"grafo": cargar("calles.csv", data_dir=data_dir),
+            "dag": cargar_dag("calles.csv", data_dir=data_dir)}
+
+
+def resolver(datos, cargados=None):
     alg = datos["algoritmo"]
     origen = str(datos["origen"])
     destino = datos.get("destino")
     destino = None if destino is None else str(destino)
 
     if alg == "dijkstra":
-        return dijkstra(cargar("calles.csv"), origen, destino)
+        grafo = cargados["grafo"] if cargados else cargar("calles.csv")
+        return dijkstra(grafo, origen, destino)
     if alg == "dag":
-        return ruta_dag(cargar_dag("calles.csv"), origen,
-                        datos.get("modo", "min"), destino)
+        grafo = cargados["dag"] if cargados else cargar_dag("calles.csv")
+        return ruta_dag(grafo, origen, datos.get("modo", "min"), destino)
     raise ValueError("algoritmo debe ser 'dijkstra' o 'dag'")

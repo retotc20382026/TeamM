@@ -12,12 +12,13 @@ UN_SENTIDO = {"un sentido", "unico", "único", "unidireccional", "1"}
 
 
 # 1. Cargar nodos y calles desde el CSV
-def leer_calles():
-    with open(os.path.join(DATA_DIR, "nodos.csv"), encoding="utf-8-sig", newline="") as f:
+def leer_calles(data_dir=None):
+    base = data_dir or DATA_DIR
+    with open(os.path.join(base, "nodos.csv"), encoding="utf-8-sig", newline="") as f:
         nodos = [fila["ID"].strip() for fila in csv.DictReader(f)]
 
     calles = []
-    with open(os.path.join(DATA_DIR, "calles.csv"), encoding="utf-8-sig", newline="") as f:
+    with open(os.path.join(base, "calles.csv"), encoding="utf-8-sig", newline="") as f:
         lector = csv.DictReader(f)
         for fila in lector:
             calles.append({"origen": fila["Origen_ID"].strip(),
@@ -145,7 +146,12 @@ def edmonds_karp(nodos, calles, fuente, sumidero):
 
 
 # Punto de entrada para la API
-def resolver(datos):
+def cargar_datos(data_dir):
+    nodos, calles = leer_calles(data_dir)
+    return {"nodos": nodos, "calles": calles}
+
+
+def resolver(datos, cargados=None):
     """{"algoritmo": "kruskal"}
        {"algoritmo": "edmonds_karp", "fuente": "1", "sumidero": "50"}"""
     algoritmo = datos.get("algoritmo", "kruskal")
@@ -153,7 +159,10 @@ def resolver(datos):
         raise ValueError("algoritmo debe ser 'kruskal' o 'edmonds_karp'")
     if algoritmo == "edmonds_karp" and not (datos.get("fuente") and datos.get("sumidero")):
         raise ValueError("edmonds_karp requiere 'fuente' y 'sumidero'")
-    nodos, calles = leer_calles()
+    if cargados:
+        nodos, calles = cargados["nodos"], cargados["calles"]
+    else:
+        nodos, calles = leer_calles()
     if algoritmo == "kruskal":
         return kruskal(nodos, calles)
     return edmonds_karp(nodos, calles, str(datos["fuente"]).strip(), str(datos["sumidero"]).strip())

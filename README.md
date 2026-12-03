@@ -28,7 +28,38 @@ pip install -r requirements.txt
 python -m app.app
 ```
 
-Servidor local: http://127.0.0.1:8000 (disponible al implementar `app.py`).
+Servidor local: http://127.0.0.1:8000
+
+Al arrancar se leen los archivos de `data/` una sola vez. Si a un módulo le faltan datos, sus endpoints responden 503 y los demás siguen funcionando. `GET /api/health` muestra el estado de cada módulo.
+
+## Datos esperados en `data/`
+
+| Archivo | Módulo |
+|---|---|
+| `nodos.csv`, `calles.csv` | 2 y 3 |
+| `calles_nombres.csv` (nombre, frecuencia) | 1 |
+| `traffic_logs.txt` | 1 |
+| `suministros.csv` (id, peso, valor) | 4 |
+| `distancias_tsp.csv` (matriz cuadrada, sin encabezados) | 4 |
+
+Cada petición se guarda en `data/resultados.csv` con su tiempo de ejecución.
+
+## API
+
+Todas son `GET` y responden `{"ok": true, "resultado": ..., "tiempo_ms": ...}`. Los errores responden `{"ok": false, "error": "..."}`.
+
+| Endpoint | Parámetros |
+|---|---|
+| `/api/m1/autocompletar` | `prefijo`, `k` (opcional, por defecto 5) |
+| `/api/m1/patron` | `patron` |
+| `/api/m2/dijkstra` | `origen`, `destino` |
+| `/api/m2/dag` | `origen`, `modo` (`min` o `critico`), `destino` (opcional en `critico`) |
+| `/api/m3/mst` | ninguno |
+| `/api/m3/flujo` | `fuente`, `sumidero` |
+| `/api/m4/mochila` | `capacidad` |
+| `/api/m4/tsp` | ninguno |
+
+Ejemplo: `http://127.0.0.1:8000/api/m2/dijkstra?origen=1&destino=20`
 
 Pruebas: `python -m pytest`
 
