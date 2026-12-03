@@ -1,3 +1,5 @@
+#responsable Marco
+
 import csv
 import json
 import threading
@@ -14,11 +16,29 @@ RAIZ = Path(__file__).resolve().parent.parent
 DATA_DIR = RAIZ / "data"
 FRONTEND_DIR = RAIZ / "frontend"
 
+def cargar_mapa(data_dir):
+    nodos = {}
+    with open(data_dir / "nodos.csv", newline="", encoding="utf-8-sig") as f:
+        for fila in csv.DictReader(f):
+            nodos[fila["ID"].strip()] = [float(fila["Latitud"]), float(fila["Longitud"])]
+    calles = []
+    with open(data_dir / "calles.csv", newline="", encoding="utf-8-sig") as f:
+        for fila in csv.DictReader(f):
+            un_sentido = fila["Es_Un_Sentido"].strip().lower() == "true"
+            calles.append([fila["Origen_ID"].strip(), fila["Destino_ID"].strip(), un_sentido])
+    tsp = []
+    archivo = data_dir / "puntos_tsp.csv"
+    if archivo.exists():
+        tsp = archivo.read_text(encoding="utf-8").split()
+    return {"nodos": nodos, "calles": calles, "tsp": tsp}
+
+
 CARGADORES = {
     "m1": modulo_1.cargar,
     "m2": modulo_2.cargar_datos,
     "m3": modulo_3.cargar_datos,
     "m4": modulo_4.cargar,
+    "mapa": cargar_mapa,
 }
 
 
@@ -82,6 +102,14 @@ class Health:
         resp.media = {"ok": True,
                       "modulos": {k: ("ok" if k in self.estado.datos else self.estado.errores[k])
                                   for k in CARGADORES}}
+
+
+class Mapa:
+    def __init__(self, estado):
+        self.estado = estado
+
+    def on_get(self, req, resp):
+        resp.media = {"ok": True, "resultado": self.estado.obtener("mapa")}
 
 
 class Index:
@@ -166,6 +194,7 @@ def crear_app(data_dir=DATA_DIR):
 
     app.add_route("/", Index())
     app.add_route("/api/health", Health(estado))
+    app.add_route("/api/mapa", Mapa(estado))
     for ruta, modulo, funcion in RUTAS:
         app.add_route(ruta, Endpoint(estado, ruta, modulo, funcion))
     app.add_static_route("/static", str(FRONTEND_DIR / "static"))

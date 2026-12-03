@@ -1,3 +1,5 @@
+#responsable Marco
+
 import pytest
 from falcon import testing
 
@@ -118,3 +120,18 @@ def test_guarda_resultados(cliente, datos):
     cliente.simulate_get("/api/m4/tsp")
     contenido = (datos / "resultados.csv").read_text(encoding="utf-8")
     assert "/api/m4/tsp" in contenido
+
+
+def test_mapa(cliente):
+    r = cliente.simulate_get("/api/mapa")
+    assert r.status_code == 200
+    mapa = r.json["resultado"]
+    assert set(mapa["nodos"]) == {"1", "2", "3", "4"}
+    assert ["1", "3", True] in mapa["calles"]
+    assert mapa["tsp"] == []
+
+
+def test_mapa_con_puntos_tsp(datos):
+    (datos / "puntos_tsp.csv").write_text("1\n2\n3\n4\n", encoding="utf-8")
+    cliente = testing.TestClient(crear_app(datos))
+    assert cliente.simulate_get("/api/mapa").json["resultado"]["tsp"] == ["1", "2", "3", "4"]

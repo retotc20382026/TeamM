@@ -1,3 +1,5 @@
+#responsable Marco
+
 import argparse
 import csv
 import math
@@ -165,6 +167,7 @@ def escribir_suministros(destino):
 
 def escribir_tsp(destino, nodos, cantidad, rng):
     elegidos = rng.sample(sorted(nodos), cantidad)
+    (destino / "puntos_tsp.csv").write_text("\n".join(str(i) for i in elegidos) + "\n", encoding="utf-8")
     with open(destino / "distancias_tsp.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         for i in elegidos:
