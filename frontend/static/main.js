@@ -1,5 +1,4 @@
 //responsable Marco
-
 const MODULOS = {
   m1: "Tráfico y búsqueda",
   m2: "Ruteo de emergencias",
@@ -31,8 +30,13 @@ function marcasExtremos(ids) {
   ];
 }
 
-function mapaRuta(d) {
-  if (!d.ruta.length) return { leyenda: "Sin ruta entre esos nodos" };
+function mapaRuta(d, p) {
+  if (!d.ruta.length) {
+    const marcas = [];
+    if (p.get("origen")) marcas.push({ id: p.get("origen"), texto: "A", lleno: true });
+    if (p.get("destino")) marcas.push({ id: p.get("destino"), texto: "B", lleno: false });
+    return { marcas, leyenda: "Sin ruta entre esos nodos" };
+  }
   return {
     rutas: [{ ids: d.ruta }],
     marcas: marcasExtremos(d.ruta),
@@ -60,7 +64,7 @@ const OPERACIONES = [
     id: "dijkstra", modulo: "m2", titulo: "Ruta más corta (Dijkstra)",
     descripcion: "Min-heap, O((V + E) log V). Respeta las calles de un solo sentido.",
     ruta: "/api/m2/dijkstra", auto: true, clic: ["origen", "destino"],
-    mapa: (d) => mapaRuta(d),
+    mapa: (d, p) => mapaRuta(d, p),
     campos: [
       { name: "origen", label: "Nodo origen", tipo: "number", valor: 1, min: 1, requerido: true },
       { name: "destino", label: "Nodo destino", tipo: "number", valor: 900, min: 1, requerido: true },
@@ -70,7 +74,7 @@ const OPERACIONES = [
     id: "dag", modulo: "m2", titulo: "Ruteo en DAG",
     descripcion: "Orden topológico y relajación de aristas, O(V + E). En modo crítico el destino es opcional.",
     ruta: "/api/m2/dag", auto: true, clic: ["origen", "destino"],
-    mapa: (d) => mapaRuta(d),
+    mapa: (d, p) => mapaRuta(d, p),
     campos: [
       { name: "origen", label: "Nodo origen", tipo: "number", valor: 1, min: 1, requerido: true },
       { name: "modo", label: "Modo", tipo: "select", valor: "critico", opciones: [["min", "Mínimo"], ["critico", "Camino crítico"]] },
