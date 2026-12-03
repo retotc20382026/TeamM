@@ -1,5 +1,5 @@
-from app.modulos.modulo_3 
-import kruskal, leer_calles, resolver
+import pytest
+from app.modulos.modulo_3 import kruskal, leer_calles, resolver
 
 
 def calle(u, v, d):
