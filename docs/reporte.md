@@ -1,5 +1,7 @@
 # Urban OS: motor algorítmico para una Smart City
 
+## Reporte técnico final · Entrega final (Semana 5)
+
 **Análisis y Diseño de Algoritmos Avanzados · Reto, Periodo 3 · Team M**
 
 | Rol | Integrante | Responsabilidad |
@@ -39,6 +41,10 @@ flowchart LR
   C --> D["<b>Salida</b><br/>JSON con resultado<br/>y tiempo_ms"]
   D --> E["Frontend web<br/>formularios y mapa"]
 ```
+
+Diagrama EPS detallado por módulo:
+
+![Diagrama EPS de Urban OS](img/eps.png)
 
 - **Ningún dato está quemado en el código.** Los archivos se leen al arrancar el servidor y se guardan en memoria, de modo que cada petición no vuelve a leer el disco.
 - **Estructuras propias.** Min-Heap, cola FIFO, Union-Find, Trie, tabla `lps` de KMP, tabla de programación dinámica y grafo residual están programados sin librerías como `networkx` o `scipy`.
