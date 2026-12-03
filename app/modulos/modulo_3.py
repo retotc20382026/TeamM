@@ -1,5 +1,5 @@
 # Módulo 3: Infraestructura y Evacuación (Kruskal + Union-Find, Edmonds-Karp)
-# Responsable: Core 1
+# Responsable: Core 1 - Natalia
 # Datos: data/nodos.csv y data/calles.csv
 import csv
 import os
