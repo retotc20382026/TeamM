@@ -7,7 +7,7 @@ Motor algorítmico para una Smart City. Es una API REST en Python con Falcon que
 | Módulo | Función | Algoritmos | Complejidad temporal |
 |---|---|---|---|
 | 1. Tráfico y búsqueda | Autocompletar calles y detectar patrones | Trie, KMP | O(L), O(n + m) |
-| 2. Ruteo de emergencias | Rutas óptimas | Dijkstra, Floyd-Warshall, DAG | O((V + E) log V), O(V³), O(V + E) |
+| 2. Ruteo de emergencias | Rutas óptimas | Dijkstra, DAG | O((V + E) log V), O(V + E) |
 | 3. Infraestructura y evacuación | Fibra óptica y capacidad de evacuación | Kruskal, Edmonds-Karp | O(E log E), O(V E²) |
 | 4. Logística operativa | Carga de camiones y recolección | Mochila 0/1, TSP con poda | O(N W), O((n-1)!) en el peor caso |
 
