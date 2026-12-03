@@ -1,5 +1,6 @@
 import pytest
 from app.modulos.modulo_2 import dijkstra, ruta_dag, orden_topologico, resolver
+import app.modulos.modulo_2 as m2
 
 
 
@@ -27,7 +28,14 @@ def test_ciclo_lanza_error():
         orden_topologico({"A": [("B", 1)], "B": [("A", 1)]})
 
 
-def test_resolver_con_csv():  # requiere nodos.csv y calles.csv en data/
-    r = resolver({"algoritmo": "dijkstra", "origen": "1", "destino": "9"})
-    assert r["ruta"] == ["1", "2", "4", "14", "9"]
-    assert r["costo"] == 2800.0
+def test_resolver_con_csv(tmp_path, monkeypatch):
+    (tmp_path / "nodos.csv").write_text(
+        "ID,Latitud,Longitud\n1,0,0\n2,0,0\n3,0,0\n", encoding="utf-8")
+    (tmp_path / "calles.csv").write_text(
+        "Origen_ID,Destino_ID,Distancia_Metros,Es_Un_Sentido\n"
+        "1,2,100,False\n2,3,200,False\n1,3,500,True\n", encoding="utf-8")
+    monkeypatch.setattr(m2, "DATA_DIR", str(tmp_path))
+
+    r = m2.resolver({"algoritmo": "dijkstra", "origen": "1", "destino": "3"})
+    assert r["ruta"] == ["1", "2", "3"]
+    assert r["costo"] == 300.0
