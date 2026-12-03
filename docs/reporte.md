@@ -266,31 +266,31 @@ GitHub Actions ejecuta `pytest` en cada Pull Request hacia `main`.
 
 ### 8.2 Red vial real
 
-Entorno de medición: Linux 6.18.44-fc-v1157, Python 3.13.18, x86_64, memoria máxima 387 MB
+Entorno de medición: Windows 10, Python 3.15.2, Intel64 Family 6 Model 158 Stepping 13, GenuineIntel
 
 | Algoritmo | Prueba | Tiempo | Detalle |
 |---|---|---|---|
-| Carga módulo 1 | Trie con catálogo de calles + log de tráfico | 270.1 ms |  |
-| Carga módulo 2 | Grafo dirigido + grafo para DAG | 519.1 ms |  |
-| Carga módulo 3 | Nodos y calles con capacidad | 158.6 ms |  |
-| Carga módulo 4 | Suministros y matriz TSP | 0.2 ms |  |
-| Trie | 1,000 consultas · catálogo de 10,878 calles | 1.5 µs por consulta | 0 consultas sin coincidencias |
-| KMP | Registro de 1,000,000 caracteres | 67.4 ms (mediana de 5, máx. 68.0 ms) | 1,172 coincidencias |
-| KMP | Registro de 10,000,000 caracteres | 620.5 ms (mediana de 3, máx. 625.3 ms) | 7,196 coincidencias |
-| Dijkstra | 10 pares aleatorios · 57,173 cruces · 125,962 aristas dirigidas | 73.5 ms (mediana de 10, máx. 132.7 ms) |  |
-| DAG (camino crítico) | 57,173 cruces · 125,962 aristas dirigidas | 89.3 ms (mediana de 5, máx. 100.0 ms) |  |
-| DAG (mínimo) | 57,173 cruces · 125,962 aristas dirigidas | 82.9 ms (mediana de 5, máx. 91.1 ms) |  |
-| Kruskal | 57,173 nodos · 84,197 calles | 139.8 ms (mediana de 5, máx. 147.5 ms) | 57,172 tramos, 3,003 km, conexo: True |
-| Edmonds-Karp | 5 pares aleatorios · 57,173 cruces · 125,962 aristas dirigidas | 169.0 ms (mediana de 5, máx. 247.4 ms) | flujos de 1,200, 1,200, 600, 1,800, 300 autos/h |
-| Mochila 0/1 | 1,000 suministros · capacidad 9,000 | 979.4 ms (mediana de 3, máx. 1,023.5 ms) | valor 175,075 |
-| Mochila 0/1 | 20 suministros del archivo · capacidad 100 | 0.1 ms (mediana de 20, máx. 0.2 ms) | valor 793 |
-| TSP con poda | 10 puntos de la ciudad | 3.8 ms | 21,080 podadas, 8,700 exploradas, 70.8 % podado |
-| TSP con poda | 12 puntos de la ciudad | 34.9 ms | 225,703 podadas, 76,942 exploradas, 74.6 % podado |
-| TSP con poda | 15 puntos de la ciudad | 182.5 ms | 1,498,309 podadas, 305,206 exploradas, 83.1 % podado |
+| Carga módulo 1 | Trie con catálogo de calles + log de tráfico | 274.3 ms |  |
+| Carga módulo 2 | Grafo dirigido + grafo para DAG | 575.8 ms |  |
+| Carga módulo 3 | Nodos y calles con capacidad | 328.9 ms |  |
+| Carga módulo 4 | Suministros y matriz TSP | 0.4 ms |  |
+| Trie | 1,000 consultas · catálogo de 10,878 calles | 2.2 µs por consulta | 0 consultas sin coincidencias |
+| KMP | Registro de 1,000,000 caracteres | 61.1 ms (mediana de 5, máx. 93.7 ms) | 1,172 coincidencias |
+| KMP | Registro de 10,000,000 caracteres | 514.5 ms (mediana de 3, máx. 517.4 ms) | 7,196 coincidencias |
+| Dijkstra | 10 pares aleatorios · 57,173 cruces · 125,962 aristas dirigidas | 74.8 ms (mediana de 10, máx. 130.0 ms) |  |
+| DAG (camino crítico) | 57,173 cruces · 125,962 aristas dirigidas | 79.5 ms (mediana de 5, máx. 86.2 ms) |  |
+| DAG (mínimo) | 57,173 cruces · 125,962 aristas dirigidas | 77.0 ms (mediana de 5, máx. 83.1 ms) |  |
+| Kruskal | 57,173 nodos · 84,197 calles | 139.6 ms (mediana de 5, máx. 224.5 ms) | 57,172 tramos, 3,003 km, conexo: True |
+| Edmonds-Karp | 5 pares aleatorios · 57,173 cruces · 125,962 aristas dirigidas | 191.1 ms (mediana de 5, máx. 282.9 ms) | flujos de 1,200, 1,200, 600, 1,800, 300 autos/h |
+| Mochila 0/1 | 1,000 suministros · capacidad 9,000 | 1,155.3 ms (mediana de 3, máx. 1,166.0 ms) | valor 175,075 |
+| Mochila 0/1 | 20 suministros del archivo · capacidad 100 | 0.2 ms (mediana de 20, máx. 0.2 ms) | valor 793 |
+| TSP con poda | 10 puntos de la ciudad | 4.3 ms | 21,080 podadas, 8,700 exploradas, 70.8 % podado |
+| TSP con poda | 12 puntos de la ciudad | 42.3 ms | 225,703 podadas, 76,942 exploradas, 74.6 % podado |
+| TSP con poda | 15 puntos de la ciudad | 225.9 ms | 1,498,309 podadas, 305,206 exploradas, 83.1 % podado |
 
 ### 8.3 Escalamiento a 102,400 cruces (ciudad sintética)
 
-La fila del Trie de esta tabla usa un catálogo de solo 76 nombres, así que no es comparable con la de la red real.
+Esta tabla se midió en un equipo distinto al de la sección 8.2, así que sus tiempos no son comparables con los de la red real. La fila del Trie usa un catálogo de solo 76 nombres.
 
 Entorno de medición: Linux 6.18.44-fc-v1157, Python 3.13.18, x86_64, memoria máxima 447 MB
 
@@ -316,12 +316,12 @@ Entorno de medición: Linux 6.18.44-fc-v1157, Python 3.13.18, x86_64, memoria m�
 
 ### 8.4 Interpretación
 
-- **KMP es lineal.** Con 10 veces más texto (de 1 a 10 millones de caracteres) el tiempo se multiplica por 10 (de 65 ms a 638 ms), como predice O(n + m).
-- **Trie.** Una consulta tarda alrededor de 1.5 µs con 10,878 nombres y 1.1 µs con 76, es decir, no depende del tamaño del catálogo (O(L)).
-- **Grafos.** Pasar de 57 mil a 102 mil cruces (de 84 mil a 204 mil calles) multiplica el tiempo de Kruskal y del DAG por cerca de 3, de acuerdo con O(E log E) y O(V + E). Dijkstra casi no cambia porque se detiene al llegar al destino.
-- **Edmonds-Karp** es el que más crece (de 0.2 s a 1.9 s), coherente con su cota O(V · E²), aunque en la práctica queda muy por debajo del peor caso.
-- **Mochila.** Con 1,000 suministros y W = 9,000 se llenan 9 millones de celdas en cerca de 1 s, proporcional a N · W.
-- **TSP.** El tiempo crece rápido con el número de puntos (de unos 4 ms con 10 puntos a unos 180 ms con 15 en la red real), pero sigue siendo muy inferior a recorrer las (n − 1)! rutas: con 15 puntos habría que revisar más de 87 mil millones. De las ramas que se evalúan, entre el 70 % y el 83 % se descartan antes de expandirse, y cada una evita recorrer todo su subárbol. El tiempo depende de la instancia: con otros 15 puntos de la ciudad sintética tardó 0.8 s.
+- **KMP es lineal.** Con 10 veces más texto (de 1 a 10 millones de caracteres) el tiempo pasa de 61 ms a 515 ms, un factor cercano a 10 como predice O(n + m).
+- **Trie.** Una consulta tarda unos 2 µs con 10,878 nombres. En la ciudad sintética de 8.3, con solo 76 nombres y en otro equipo, tardó 1.1 µs: el tiempo es del mismo orden y no crece con el tamaño del catálogo (O(L)).
+- **Grafos.** En el equipo donde se midió la ciudad sintética, pasar de 57 mil a 102 mil cruces (de 84 mil a 204 mil calles) multiplicó el tiempo de Kruskal (de 140 ms a 508 ms) y del DAG (de 89 ms a 277 ms) por cerca de 3, de acuerdo con O(E log E) y O(V + E). Dijkstra casi no cambió porque se detiene al llegar al destino.
+- **Edmonds-Karp** es el que más crece (de 0.17 s con la red real a 1.9 s con la sintética en ese mismo equipo), coherente con su cota O(V · E²), aunque en la práctica queda muy por debajo del peor caso.
+- **Mochila.** Con 1,000 suministros y W = 9,000 se llenan 9 millones de celdas en cerca de 1.2 s, proporcional a N · W.
+- **TSP.** El tiempo crece rápido con el número de puntos (de 4 ms con 10 puntos a 226 ms con 15 en la red real), pero sigue siendo muy inferior a recorrer las (n − 1)! rutas: con 15 puntos habría que revisar más de 87 mil millones. De las ramas que se evalúan, entre el 70 % y el 83 % se descartan antes de expandirse, y cada una evita recorrer todo su subárbol. El tiempo depende de la instancia: en el equipo de la sección 8.3, otros 15 puntos de la ciudad sintética tardaron 0.8 s contra 0.18 s de los de la red real.
 
 ## 9. Limitaciones y trabajo futuro
 
